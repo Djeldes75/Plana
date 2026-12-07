@@ -8,6 +8,7 @@
 - Tests run on Node 22 (Node 20 no longer receives security updates); Dependabot keeps the GitHub Actions and test tools up to date.
 - Version number in the app now matches the changelog.
 - Two new page types for maths and engineering: **Engineering** (5 mm squares with a stronger line every 1 cm) and **Isometric** (dots in 5 mm triangles, for 3D drawings).
+- Dotted and isometric pages now use round dots: they all look the same size at any zoom (the old square dots could look thinner or thicker depending on where they fell on the screen pixels).
 - New "Share PDF" button (tablets and phones that support sharing files): opens the Android share menu with the finished PDF so you can send it straight to Samsung Notes without going through Downloads. If sharing fails (for example with a very large notebook), the PDF is downloaded instead.
 
 ## 2.9.0 - 2026-11-01

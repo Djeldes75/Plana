@@ -62,6 +62,10 @@ class PdfCanvas {
   fillRect(x, y, w, h) {
     this.ops.push(`${pdfColor(this.fillStyle)} rg ${this.X(x)} ${this.Y(y + h)} ${n2(w * MM)} ${n2(h * MM)} re f`);
   }
+  // punto redondo: una línea de largo cero con punta redonda (muy liviano en el PDF)
+  dot(x, y, d) {
+    this.ops.push(`${pdfColor(this.fillStyle)} RG ${n2(d * MM)} w 1 J [] 0 d ${this.X(x)} ${this.Y(y)} m ${this.X(x)} ${this.Y(y)} l S 0 J`);
+  }
   beginPath() { this.path = []; }
   moveTo(x, y) { this.path.push(`${this.X(x)} ${this.Y(y)} m`); this.cur = [x, y]; }
   lineTo(x, y) { this.path.push(`${this.X(x)} ${this.Y(y)} l`); this.cur = [x, y]; }
