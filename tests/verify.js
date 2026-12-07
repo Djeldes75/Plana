@@ -29,7 +29,7 @@ const ok = (name, pass, detail = '') => results.push({ name, pass, detail });
 (async () => {
   const srv = await serve();
   const BASE = `http://127.0.0.1:${srv.address().port}`;
-  const b = await chromium.launch();
+  const b = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
   const p = await b.newPage({ viewport: { width: 1200, height: 1000 }, acceptDownloads: true, locale: 'es-ES' });
   const errs = [];
   p.on('pageerror', e => errs.push(e.message));
@@ -41,7 +41,7 @@ const ok = (name, pass, detail = '') => results.push({ name, pass, detail });
   // ---------- 1-4. GEOMETRÍA en todas las combinaciones ----------
   const geo = await p.evaluate(() => {
     const DEVS = DEVICES.map(d => d.id), ORI = ['portrait', 'landscape'];
-    const STY = ['lined', 'grid', 'dotted', 'cornell', 'language', 'blank'];
+    const STY = ['lined', 'grid', 'dotted', 'cornell', 'language', 'blank', 'engineering', 'isometric'];
     const SP = []; for (let s = 5; s <= 12; s += 0.5) SP.push(s);
     const r = { combos: 0, gaps: [], textHit: [], outside: [], boxBottom: [], headerHit: [], firstRow: [], topGap: [] }; const L0 = LANGS[state.lang];
     const oh = window.hline, ol = window.label;
@@ -63,7 +63,7 @@ const ok = (name, pass, detail = '') => results.push({ name, pass, detail });
         r.combos++;
         const tag = `${dev}/${ori}/${st}/${s}mm${header ? '' : '/sin-recuadro'}`;
         // 1. renglones de la zona principal a distancia igual
-        if (!['grid', 'dotted', 'blank'].includes(st)) {
+        if (!['grid', 'dotted', 'blank', 'engineering', 'isometric'].includes(st)) {
           const isBox = st === 'cornell' || st === 'language';
           const lay = isBox ? layoutFromBottom(header ? 22 : 8, P.hMm - 9, s, st === 'cornell' ? 4 : 3) : null;
           const main = [...new Set(lines.filter(l => l.x0 === 0 && (!lay || l.y <= lay.sep + 0.001)).map(l => +l.y.toFixed(3)))].sort((a, b) => a - b);
@@ -172,7 +172,7 @@ const ok = (name, pass, detail = '') => results.push({ name, pass, detail });
     for (const d of ['band', 'frame', 'block', 'minimal']) for (const th of Object.keys(THEMES)) for (const ori of ['portrait', 'landscape'])
       for (const dev of ['s9', 's10plus', 's12ultra', 'a4']) for (const t of ['Ok', 'Fundamentals of Software Engineering and Systems']) {
         state.coverDesign = d; state.theme = th; state.orient = ori; state.device = dev;
-        document.getElementById('coverTitle').value = t; document.getElementById('coverSub').value = 'Vilnius Tech · Otoño 2026';
+        document.getElementById('coverTitle').value = t; document.getElementById('coverSub').value = 'Universidad · 2026';
         document.getElementById('coverYear').checked = true; document.getElementById('coverYearText').value = '2026–2027';
         document.getElementById('coverName').checked = true; document.getElementById('coverNameText').value = 'Dominique Rodríguez';
         const P = pageSize(); const labs = [];
@@ -185,7 +185,7 @@ const ok = (name, pass, detail = '') => results.push({ name, pass, detail });
         const out = labs.filter(L => L.x0 < 3 || L.x1 > P.wMm - 3 || L.y < 3 || L.y > P.hMm - 3);
         if (out.length) bad.push(`${d}/${th}/${ori}/${dev}: ${out.map(o => o.txt).join(', ')}`);
         // el título no debe chocar con el subtítulo (orden vertical)
-        const titleLines = labs.filter(L => L.size >= 12), sub = labs.find(L => L.txt.startsWith('Vilnius'));
+        const titleLines = labs.filter(L => L.size >= 12), sub = labs.find(L => L.txt.startsWith('Universidad'));
         if (!labs.some(L => L.txt === 'Dominique Rodríguez')) bad.push(`${d}/${dev}: falta el nombre`);
         if (!labs.some(L => L.txt === '2026–2027')) bad.push(`${d}/${dev}: falta el año`);
         if (sub && titleLines.some(tl => Math.abs(tl.y - sub.y) < tl.size * PT * 0.9)) bad.push(`${d}/${ori}/${dev}: título toca subtítulo`);
@@ -335,6 +335,26 @@ const ok = (name, pass, detail = '') => results.push({ name, pass, detail });
   const df = await p.evaluate(() => { const r = []; for (const l of ['es','en','lt']) { state.lang = l; r.push(dateFmt()); }
     state.lang = 'en'; buildChips(); updatePreview(); return { r, ui: !!document.getElementById('dateFmtChips') }; });
   ok('Formato de fecha oficial y fijo por idioma (ES día/mes/año, EN mes/día/año, LT año-mes-día)', df.r.join() === 'dmy,mdy,ymd' && !df.ui, JSON.stringify(df));
+  // ---------- Enviar a Samsung Notes (menú Compartir) ----------
+  const sh = await p.evaluate(async () => {
+    const r = { hiddenWithout: document.getElementById('sharePdf').hidden };
+    let got = null;
+    navigator.canShare = d => !!(d && d.files);
+    navigator.share = async d => { got = d.files[0]; };
+    setupShare(); r.shown = !document.getElementById('sharePdf').hidden;
+    document.getElementById('pages').value = '3'; updatePreview();
+    await sharePdf();
+    r.type = got && got.type; r.name = got && got.name;
+    r.head = got ? await got.slice(0, 5).text() : '';
+    navigator.share = async () => { throw new DOMException('x', 'AbortError'); };
+    await sharePdf(); r.cancelOk = document.getElementById('msg').textContent === T().shareCancel;
+    delete navigator.canShare; delete navigator.share; setupShare();
+    document.getElementById('pages').value = '60'; updatePreview();
+    return r;
+  });
+  ok('Botón Enviar: escondido si el navegador no puede compartir, visible si puede', sh.hiddenWithout && sh.shown, JSON.stringify(sh));
+  ok('Botón Enviar: comparte un PDF de verdad con el nombre del archivo', sh.type === 'application/pdf' && sh.head === '%PDF-' && /\.pdf$/.test(sh.name), JSON.stringify(sh));
+  ok('Botón Enviar: si cierras el menú, no descarga nada y avisa', sh.cancelOk, JSON.stringify(sh));
   ok('La política de seguridad (CSP) no bloquea nada de la app', !csp.length, csp.slice(0, 3).join(' | '));
   ok('Cero errores en la consola durante todas las pruebas', !errs.length, errs.slice(0, 3).join(' | '));
   await b.close(); srv.close();

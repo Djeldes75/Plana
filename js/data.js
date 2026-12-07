@@ -22,8 +22,8 @@ const DEVICES = [
 ];
 
 // Tipos de hoja. "file" es el nombre corto en inglés para el archivo.
-const STYLES = ["lined", "grid", "dotted", "cornell", "language", "blank"];
-const STYLE_FILE = { lined: "Lined", grid: "Grid", dotted: "Dotted", cornell: "Cornell", language: "Language", blank: "Blank" };
+const STYLES = ["lined", "grid", "dotted", "cornell", "language", "blank", "engineering", "isometric"];
+const STYLE_FILE = { lined: "Lined", grid: "Grid", dotted: "Dotted", cornell: "Cornell", language: "Language", blank: "Blank", engineering: "Engineering", isometric: "Isometric" };
 
 // Colores del papel
 const THEMES = {
@@ -56,13 +56,15 @@ const UI = {
     s_tablet: "Tu tablet", dev: "Hoja de {w} × {h} cm · {pw} × {ph} píxeles",
     s_orient: "Posición de la tablet", portrait: "Vertical", landscape: "Horizontal",
     s_style: "Tipo de hoja",
-    st: { lined: "Rayada", grid: "Cuadros", dotted: "Puntos", cornell: "Cornell", language: "Idiomas", blank: "En blanco" },
+    st: { lined: "Rayada", grid: "Cuadros", dotted: "Puntos", cornell: "Cornell", language: "Idiomas", blank: "En blanco", engineering: "Ingeniería", isometric: "Isométrica" },
     si: { lined: "Líneas horizontales, como un cuaderno normal. Para apuntes de cualquier materia.",
           grid: "Cuadritos de 5 mm. Para matemáticas, tablas, diagramas y dibujos técnicos.",
           dotted: "Puntitos en vez de líneas: guían sin estorbar. Para esquemas, mapas mentales o letra libre.",
           cornell: "Hoja en 3 partes: ideas clave a la izquierda, apuntes a la derecha y resumen abajo. Un método para estudiar mejor.",
           language: "Apuntes a la izquierda, columna de palabras nuevas a la derecha y frases para practicar abajo.",
-          blank: "Sin líneas. Para dibujar o escribir libre." },
+          blank: "Sin líneas. Para dibujar o escribir libre.",
+          engineering: "Cuadritos de 5 mm con una línea más marcada cada 1 cm. Para gráficas, cálculo y álgebra lineal.",
+          isometric: "Puntos en triángulos de 5 mm. Para dibujar en 3D: cubos, piezas y vectores en el espacio." },
     s_tlang: "Idioma de la plantilla",
     s_spacing: "Espacio entre líneas", h_spacing: "8 mm es cómodo para escribir con el S Pen.", h_spacing_fixed: "Cuadros y puntos usan siempre 5 mm.",
     s_paper: "Color del papel", th: { light: "Blanco", sepia: "Sepia", gray: "Gris", dark: "Oscuro" },
@@ -80,7 +82,7 @@ const UI = {
     cd: { band: "Banda", frame: "Marco", block: "Bloque", minimal: "Mínimo" },
     ci: { band: "Una franja de color con el título debajo.", frame: "Un marco de color alrededor, con el título al centro.",
           block: "La mitad de arriba de color, con el título encima.", minimal: "Solo el título al centro, con líneas finas." },
-    c_title: "Título", c_sub: "Subtítulo (opcional)", ph_csub: "Ej.: Vilnius Tech · Otoño 2026",
+    c_title: "Título", c_sub: "Subtítulo (opcional)", ph_csub: "Ej.: Universidad · Otoño 2026",
     c_name: "Línea para escribir tu nombre", c_year: "Año en la esquina",
     c_shared: "El tamaño, el color del papel y el color de los detalles son los mismos de las hojas. Se cambian en «Volver a la hoja».",
     h_orient: "Nota: en Samsung Notes, el estilo de nota predeterminado debe estar en la misma posición.",
@@ -92,6 +94,7 @@ const UI = {
     b_coverPdf: "Descargar portada (PDF)", b_cover: "Descargar portada (imagen PNG)", capCoverSep: " (portada aparte)",
     s_start: "Empezar a numerar en",
     h_start: "Para continuar un cuaderno: pon el número que sigue (ej. 61) y desmarca portada e índice.",
+    b_share: "Compartir PDF", shared: "Enviado.", shareCancel: "Envío cancelado.",
     making: "Creando el PDF…", done: "Listo: ", declined: "Descarga cancelada.", fail: "No se pudo descargar aquí.",
   },
   en: {
@@ -99,15 +102,17 @@ const UI = {
     s_tablet: "Your tablet", dev: "Page {w} × {h} cm · {pw} × {ph} pixels",
     s_orient: "Tablet orientation", portrait: "Portrait", landscape: "Landscape",
     s_style: "Page type",
-    st: { lined: "Lined", grid: "Grid", dotted: "Dotted", cornell: "Cornell", language: "Language", blank: "Blank" },
+    st: { lined: "Lined", grid: "Grid", dotted: "Dotted", cornell: "Cornell", language: "Language", blank: "Blank", engineering: "Engineering", isometric: "Isometric" },
     si: { lined: "Horizontal lines, like a regular notebook. For notes in any subject.",
           grid: "5 mm squares. For maths, tables, diagrams and technical drawings.",
           dotted: "Dots instead of lines: they guide without getting in the way. For sketches, mind maps or free writing.",
           cornell: "A page in 3 parts: key ideas on the left, notes on the right and a summary at the bottom. A method to study better.",
           language: "Notes on the left, a new-words column on the right and phrases to practise at the bottom.",
-          blank: "No lines. For drawing or free writing." },
+          blank: "No lines. For drawing or free writing.",
+          engineering: "5 mm squares with a stronger line every 1 cm. For graphs, calculus and linear algebra.",
+          isometric: "Dots in 5 mm triangles. For 3D drawings: cubes, parts and vectors in space." },
     s_tlang: "Template language",
-    s_spacing: "Line spacing", h_spacing: "8 mm is comfortable for writing with the S Pen.", h_spacing_fixed: "Grid and dotted pages always use 5 mm.",
+    s_spacing: "Line spacing", h_spacing: "8 mm is comfortable for writing with the S Pen.", h_spacing_fixed: "Grid, dotted, engineering and isometric pages always use 5 mm.",
     s_paper: "Paper color", th: { light: "White", sepia: "Sepia", gray: "Gray", dark: "Dark" },
     h_paper: "Sepia looks like book paper; gray and dark are easier on the eyes at night. On dark, use a white pen.",
     s_accent: "Accent color", h_accent: "Top box, titles and cover. The rainbow circle lets you pick any color.",
@@ -123,7 +128,7 @@ const UI = {
     cd: { band: "Band", frame: "Frame", block: "Block", minimal: "Minimal" },
     ci: { band: "A color stripe with the title below.", frame: "A color frame around the page, title in the middle.",
           block: "Top half in color, with the title on it.", minimal: "Just the title in the middle, with thin lines." },
-    c_title: "Title", c_sub: "Subtitle (optional)", ph_csub: "e.g. Vilnius Tech · Fall 2026",
+    c_title: "Title", c_sub: "Subtitle (optional)", ph_csub: "e.g. University · Fall 2026",
     c_name: "Line to write your name", c_year: "Year in the corner",
     c_shared: "Size, paper color and accent color are shared with the pages. Change them in “Back to page”.",
     h_orient: "Note: in Samsung Notes, the default note style must be in the same orientation.",
@@ -135,6 +140,7 @@ const UI = {
     b_coverPdf: "Download cover (PDF)", b_cover: "Download cover (PNG image)", capCoverSep: " (separate cover)",
     s_start: "Start numbering at",
     h_start: "To continue a notebook: type the next number (e.g. 61) and untick cover and contents.",
+    b_share: "Share PDF", shared: "Sent.", shareCancel: "Sharing cancelled.",
     making: "Creating the PDF…", done: "Done: ", declined: "Download cancelled.", fail: "Download isn't available here.",
   },
   lt: {
@@ -142,13 +148,15 @@ const UI = {
     s_tablet: "Jūsų planšetė", dev: "Lapas {w} × {h} cm · {pw} × {ph} pikselių",
     s_orient: "Planšetės padėtis", portrait: "Vertikali", landscape: "Horizontali",
     s_style: "Lapo tipas",
-    st: { lined: "Liniuotas", grid: "Langeliai", dotted: "Taškeliai", cornell: "Cornell", language: "Kalboms", blank: "Tuščias" },
+    st: { lined: "Liniuotas", grid: "Langeliai", dotted: "Taškeliai", cornell: "Cornell", language: "Kalboms", blank: "Tuščias", engineering: "Inžinerinis", isometric: "Izometrinis" },
     si: { lined: "Horizontalios linijos, kaip įprastame sąsiuvinyje. Bet kokio dalyko užrašams.",
           grid: "5 mm langeliai. Matematikai, lentelėms, schemoms ir techniniams brėžiniams.",
           dotted: "Taškeliai vietoj linijų: padeda, bet netrukdo. Schemoms, minčių žemėlapiams ar laisvam rašymui.",
           cornell: "Lapas iš 3 dalių: pagrindinės mintys kairėje, užrašai dešinėje, santrauka apačioje. Metodas geriau mokytis.",
           language: "Užrašai kairėje, naujų žodžių stulpelis dešinėje ir frazės praktikai apačioje.",
-          blank: "Be linijų. Piešimui arba laisvam rašymui." },
+          blank: "Be linijų. Piešimui arba laisvam rašymui.",
+          engineering: "5 mm langeliai su ryškesne linija kas 1 cm. Grafikams, analizei ir tiesinei algebrai.",
+          isometric: "Taškai 5 mm trikampiais. 3D brėžiniams: kubams, detalėms ir vektoriams erdvėje." },
     s_tlang: "Šablono kalba",
     s_spacing: "Tarpas tarp linijų", h_spacing: "8 mm patogu rašyti su S Pen.", h_spacing_fixed: "Langeliuose ir taškeliuose visada 5 mm.",
     s_paper: "Popieriaus spalva", th: { light: "Balta", sepia: "Sepija", gray: "Pilka", dark: "Tamsi" },
@@ -166,7 +174,7 @@ const UI = {
     cd: { band: "Juosta", frame: "Rėmelis", block: "Blokas", minimal: "Minimalus" },
     ci: { band: "Spalvota juosta, po ja pavadinimas.", frame: "Spalvotas rėmelis aplink, pavadinimas centre.",
           block: "Viršutinė pusė spalvota, ant jos pavadinimas.", minimal: "Tik pavadinimas centre su plonomis linijomis." },
-    c_title: "Pavadinimas", c_sub: "Paantraštė (nebūtina)", ph_csub: "Pvz.: Vilnius Tech · 2026 ruduo",
+    c_title: "Pavadinimas", c_sub: "Paantraštė (nebūtina)", ph_csub: "Pvz.: Universitetas · 2026 ruduo",
     c_name: "Linija vardui įrašyti", c_year: "Metai kampe",
     c_shared: "Dydis, popieriaus ir detalių spalvos tokios pat kaip lapų. Jas pakeisite paspaudę „Grįžti į lapą“.",
     h_orient: "Pastaba: Samsung Notes numatytasis užrašų stilius turi būti tos pačios padėties.",
@@ -178,6 +186,7 @@ const UI = {
     b_coverPdf: "Atsisiųsti viršelį (PDF)", b_cover: "Atsisiųsti viršelį (PNG)", capCoverSep: " (viršelis atskirai)",
     s_start: "Pradėti numeruoti nuo",
     h_start: "Norėdami tęsti sąsiuvinį: įrašykite kitą numerį (pvz. 61) ir nuimkite viršelį bei turinį.",
+    b_share: "Bendrinti PDF", shared: "Išsiųsta.", shareCancel: "Siuntimas atšauktas.",
     making: "Kuriamas PDF…", done: "Paruošta: ", declined: "Atsisiuntimas atšauktas.", fail: "Čia atsisiųsti nepavyko.",
   },
 };

@@ -1,0 +1,12 @@
+# Dependabot: GitHub te avisa (con un Pull Request) cuando hay versiones nuevas
+# de las herramientas que usan las pruebas y la publicación.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "monthly"

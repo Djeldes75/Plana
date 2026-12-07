@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.0.0 - 2026-12-07
+- New look in the style of Samsung's One UI: large title, flat background, rounded cards without borders, switches instead of checkboxes, pill-shaped buttons and a true-black dark theme.
+- Computer and tablet in landscape: each options column now scrolls on its own and the download bar sits at the bottom of the right column, so it never covers an option. The preview sheet fits the height of the screen.
+- Tablet in portrait: jumping to a field no longer leaves it hidden behind the floating download bar.
+- Privacy: the cover subtitle example no longer names a specific university.
+- Tests run on Node 22 (Node 20 no longer receives security updates); Dependabot keeps the GitHub Actions and test tools up to date.
+- Version number in the app now matches the changelog.
+- Two new page types for maths and engineering: **Engineering** (5 mm squares with a stronger line every 1 cm) and **Isometric** (dots in 5 mm triangles, for 3D drawings).
+- Dotted and isometric pages now use round dots: they all look the same size at any zoom (the old square dots could look thinner or thicker depending on where they fell on the screen pixels).
+- New "Share PDF" button (tablets and phones that support sharing files): opens the Android share menu with the finished PDF so you can send it straight to Samsung Notes without going through Downloads. If sharing fails (for example with a very large notebook), the PDF is downloaded instead.
+
 ## 2.9.0 - 2026-11-01
 - Language sheet: new option to remove the "Practice sentences" box; the lines and the new-words column then run to the bottom of the page.
 

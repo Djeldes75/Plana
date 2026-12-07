@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <title>Plana</title>
 <meta name="description" content="Crea cuadernos y plantillas de notas para tu tablet Samsung.">
-<meta name="theme-color" content="#3E9A86">
+<meta name="theme-color" content="#f4f4f6">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -108,6 +108,7 @@
   </section>
 
   <section class="panel right" id="controls2">
+    <div class="scroll">
     <div class="step pg">
       <span class="t"><span class="n">6</span><span data-t="s_paper"></span></span>
       <div class="chips" id="themes"></div>
@@ -139,6 +140,7 @@
     </div>
 
     <button class="linkBtn" id="resetBtn" type="button" data-t="b_reset"></button>
+    </div>
 
     <div class="dock">
     <div class="step">
@@ -152,6 +154,7 @@
       <div class="hint" data-t="h_pdf"></div>
       <button class="big secondary" id="dlPng" data-t="b_png"></button>
       <div class="hint" data-t="h_png"></div>
+      <button class="big share" id="sharePdf" type="button" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg><span data-t="b_share"></span></button>
     </div>
     <div id="msg"></div>
     </div>
