@@ -12,6 +12,8 @@ const ICONS = {
   blank:    '<rect x="3" y="2" width="18" height="20" rx="2"/>',
   cornell:  '<rect x="3" y="2" width="18" height="20" rx="2"/><path d="M3 6h18M9 6v10M3 16h18"/>',
   language: '<rect x="3" y="2" width="18" height="20" rx="2"/><path d="M3 6h18M12 6v9M3 15h18M6 18.5h12"/>',
+  engineering: '<rect x="3" y="2" width="18" height="20" rx="2"/><path d="M7.5 2v20M16.5 2v20M3 6.5h18M3 15.5h18" stroke-width="0.8"/><path d="M12 2v20M3 11h18" stroke-width="1.8"/>',
+  isometric: '<rect x="3" y="2" width="18" height="20" rx="2"/><g class="fill"><circle cx="7" cy="7" r="1"/><circle cx="12" cy="7" r="1"/><circle cx="17" cy="7" r="1"/><circle cx="9.5" cy="11.5" r="1"/><circle cx="14.5" cy="11.5" r="1"/><circle cx="7" cy="16" r="1"/><circle cx="12" cy="16" r="1"/><circle cx="17" cy="16" r="1"/></g>',
   portrait: '<rect x="6" y="2" width="12" height="20" rx="2"/>',
   landscape:'<rect x="2" y="6" width="20" height="12" rx="2"/>',
 };

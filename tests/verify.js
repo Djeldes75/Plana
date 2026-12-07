@@ -41,7 +41,7 @@ const ok = (name, pass, detail = '') => results.push({ name, pass, detail });
   // ---------- 1-4. GEOMETRÍA en todas las combinaciones ----------
   const geo = await p.evaluate(() => {
     const DEVS = DEVICES.map(d => d.id), ORI = ['portrait', 'landscape'];
-    const STY = ['lined', 'grid', 'dotted', 'cornell', 'language', 'blank'];
+    const STY = ['lined', 'grid', 'dotted', 'cornell', 'language', 'blank', 'engineering', 'isometric'];
     const SP = []; for (let s = 5; s <= 12; s += 0.5) SP.push(s);
     const r = { combos: 0, gaps: [], textHit: [], outside: [], boxBottom: [], headerHit: [], firstRow: [], topGap: [] }; const L0 = LANGS[state.lang];
     const oh = window.hline, ol = window.label;
@@ -63,7 +63,7 @@ const ok = (name, pass, detail = '') => results.push({ name, pass, detail });
         r.combos++;
         const tag = `${dev}/${ori}/${st}/${s}mm${header ? '' : '/sin-recuadro'}`;
         // 1. renglones de la zona principal a distancia igual
-        if (!['grid', 'dotted', 'blank'].includes(st)) {
+        if (!['grid', 'dotted', 'blank', 'engineering', 'isometric'].includes(st)) {
           const isBox = st === 'cornell' || st === 'language';
           const lay = isBox ? layoutFromBottom(header ? 22 : 8, P.hMm - 9, s, st === 'cornell' ? 4 : 3) : null;
           const main = [...new Set(lines.filter(l => l.x0 === 0 && (!lay || l.y <= lay.sep + 0.001)).map(l => +l.y.toFixed(3)))].sort((a, b) => a - b);

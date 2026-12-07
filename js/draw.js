@@ -75,6 +75,21 @@ function drawPage(ctx, W, H, o) {
     const g = 5; ctx.fillStyle = T.dot;
     for (let y = TOP + g; y < BOTTOM; y += g)
       for (let x = (o.margin ? MX : 0) + g; x < W - 3; x += g) ctx.fillRect(x - 0.2, y - 0.2, 0.4, 0.4);
+  } else if (st === "engineering") {
+    // cuadritos de 5 mm suaves y una línea más marcada cada 1 cm, contada desde el borde de escritura
+    const g = 5, x0 = o.margin ? MX : 0;
+    const gEnd = TOP + Math.floor((BOTTOM - TOP) / g) * g;
+    for (const major of [false, true]) {               // primero las suaves, encima las marcadas
+      ctx.strokeStyle = major ? T.line : T.grid; ctx.lineWidth = (major ? 0.6 : 0.35) * PT;
+      for (let i = 0, y = TOP; y <= gEnd + 0.01; i++, y += g) if ((i % 2 === 0) === major) hline(ctx, 0, W, y);
+      for (let i = 0, x = x0; x < W; i++, x += g) if ((i % 2 === 0) === major) vline(ctx, x, TOP, gEnd);
+    }
+  } else if (st === "isometric") {
+    // puntos en triángulos equiláteros de 5 mm: cada fila va corrida media distancia
+    const g = 5, h = g * Math.sqrt(3) / 2, x0 = o.margin ? MX : 0;
+    ctx.fillStyle = T.dot;
+    for (let r = 1, y = TOP + h; y < BOTTOM; r++, y += h)
+      for (let x = x0 + (r % 2 ? g / 2 : g); x < W - 3; x += g) ctx.fillRect(x - 0.22, y - 0.22, 0.44, 0.44);
   } else if (st === "cornell" || st === "language") {
     // Se arma DE ABAJO HACIA ARRIBA para que todo cuadre:
     // la caja de abajo tiene siempre los mismos renglones y el último cae en el borde;
@@ -115,7 +130,8 @@ function drawPage(ctx, W, H, o) {
     const LL = st === "language" ? layoutFromBottom(TOP, BOTTOM, S, 3) : null;
     const bottom = st === "language" ? (o.phrases ? H : lastRow(TOP, BOTTOM, S, HEAD))
                  : st === "grid" ? TOP + Math.floor((BOTTOM - TOP) / 5) * 5
-                 : st === "dotted" ? TOP + Math.floor((BOTTOM - TOP) / 5) * 5
+                 : st === "dotted" || st === "engineering" ? TOP + Math.floor((BOTTOM - TOP) / 5) * 5
+                 : st === "isometric" ? BOTTOM
                  : lastRow(TOP, BOTTOM, S);
     ctx.strokeStyle = T.red; ctx.lineWidth = 0.8 * PT; vline(ctx, MX, LL ? LL.top : TOP, bottom);
   }

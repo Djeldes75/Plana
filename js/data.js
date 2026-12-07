@@ -22,8 +22,8 @@ const DEVICES = [
 ];
 
 // Tipos de hoja. "file" es el nombre corto en inglés para el archivo.
-const STYLES = ["lined", "grid", "dotted", "cornell", "language", "blank"];
-const STYLE_FILE = { lined: "Lined", grid: "Grid", dotted: "Dotted", cornell: "Cornell", language: "Language", blank: "Blank" };
+const STYLES = ["lined", "grid", "dotted", "cornell", "language", "blank", "engineering", "isometric"];
+const STYLE_FILE = { lined: "Lined", grid: "Grid", dotted: "Dotted", cornell: "Cornell", language: "Language", blank: "Blank", engineering: "Engineering", isometric: "Isometric" };
 
 // Colores del papel
 const THEMES = {
@@ -56,13 +56,15 @@ const UI = {
     s_tablet: "Tu tablet", dev: "Hoja de {w} × {h} cm · {pw} × {ph} píxeles",
     s_orient: "Posición de la tablet", portrait: "Vertical", landscape: "Horizontal",
     s_style: "Tipo de hoja",
-    st: { lined: "Rayada", grid: "Cuadros", dotted: "Puntos", cornell: "Cornell", language: "Idiomas", blank: "En blanco" },
+    st: { lined: "Rayada", grid: "Cuadros", dotted: "Puntos", cornell: "Cornell", language: "Idiomas", blank: "En blanco", engineering: "Ingeniería", isometric: "Isométrica" },
     si: { lined: "Líneas horizontales, como un cuaderno normal. Para apuntes de cualquier materia.",
           grid: "Cuadritos de 5 mm. Para matemáticas, tablas, diagramas y dibujos técnicos.",
           dotted: "Puntitos en vez de líneas: guían sin estorbar. Para esquemas, mapas mentales o letra libre.",
           cornell: "Hoja en 3 partes: ideas clave a la izquierda, apuntes a la derecha y resumen abajo. Un método para estudiar mejor.",
           language: "Apuntes a la izquierda, columna de palabras nuevas a la derecha y frases para practicar abajo.",
-          blank: "Sin líneas. Para dibujar o escribir libre." },
+          blank: "Sin líneas. Para dibujar o escribir libre.",
+          engineering: "Cuadritos de 5 mm con una línea más marcada cada 1 cm. Para gráficas, cálculo y álgebra lineal.",
+          isometric: "Puntos en triángulos de 5 mm. Para dibujar en 3D: cubos, piezas y vectores en el espacio." },
     s_tlang: "Idioma de la plantilla",
     s_spacing: "Espacio entre líneas", h_spacing: "8 mm es cómodo para escribir con el S Pen.", h_spacing_fixed: "Cuadros y puntos usan siempre 5 mm.",
     s_paper: "Color del papel", th: { light: "Blanco", sepia: "Sepia", gray: "Gris", dark: "Oscuro" },
@@ -100,15 +102,17 @@ const UI = {
     s_tablet: "Your tablet", dev: "Page {w} × {h} cm · {pw} × {ph} pixels",
     s_orient: "Tablet orientation", portrait: "Portrait", landscape: "Landscape",
     s_style: "Page type",
-    st: { lined: "Lined", grid: "Grid", dotted: "Dotted", cornell: "Cornell", language: "Language", blank: "Blank" },
+    st: { lined: "Lined", grid: "Grid", dotted: "Dotted", cornell: "Cornell", language: "Language", blank: "Blank", engineering: "Engineering", isometric: "Isometric" },
     si: { lined: "Horizontal lines, like a regular notebook. For notes in any subject.",
           grid: "5 mm squares. For maths, tables, diagrams and technical drawings.",
           dotted: "Dots instead of lines: they guide without getting in the way. For sketches, mind maps or free writing.",
           cornell: "A page in 3 parts: key ideas on the left, notes on the right and a summary at the bottom. A method to study better.",
           language: "Notes on the left, a new-words column on the right and phrases to practise at the bottom.",
-          blank: "No lines. For drawing or free writing." },
+          blank: "No lines. For drawing or free writing.",
+          engineering: "5 mm squares with a stronger line every 1 cm. For graphs, calculus and linear algebra.",
+          isometric: "Dots in 5 mm triangles. For 3D drawings: cubes, parts and vectors in space." },
     s_tlang: "Template language",
-    s_spacing: "Line spacing", h_spacing: "8 mm is comfortable for writing with the S Pen.", h_spacing_fixed: "Grid and dotted pages always use 5 mm.",
+    s_spacing: "Line spacing", h_spacing: "8 mm is comfortable for writing with the S Pen.", h_spacing_fixed: "Grid, dotted, engineering and isometric pages always use 5 mm.",
     s_paper: "Paper color", th: { light: "White", sepia: "Sepia", gray: "Gray", dark: "Dark" },
     h_paper: "Sepia looks like book paper; gray and dark are easier on the eyes at night. On dark, use a white pen.",
     s_accent: "Accent color", h_accent: "Top box, titles and cover. The rainbow circle lets you pick any color.",
@@ -144,13 +148,15 @@ const UI = {
     s_tablet: "Jūsų planšetė", dev: "Lapas {w} × {h} cm · {pw} × {ph} pikselių",
     s_orient: "Planšetės padėtis", portrait: "Vertikali", landscape: "Horizontali",
     s_style: "Lapo tipas",
-    st: { lined: "Liniuotas", grid: "Langeliai", dotted: "Taškeliai", cornell: "Cornell", language: "Kalboms", blank: "Tuščias" },
+    st: { lined: "Liniuotas", grid: "Langeliai", dotted: "Taškeliai", cornell: "Cornell", language: "Kalboms", blank: "Tuščias", engineering: "Inžinerinis", isometric: "Izometrinis" },
     si: { lined: "Horizontalios linijos, kaip įprastame sąsiuvinyje. Bet kokio dalyko užrašams.",
           grid: "5 mm langeliai. Matematikai, lentelėms, schemoms ir techniniams brėžiniams.",
           dotted: "Taškeliai vietoj linijų: padeda, bet netrukdo. Schemoms, minčių žemėlapiams ar laisvam rašymui.",
           cornell: "Lapas iš 3 dalių: pagrindinės mintys kairėje, užrašai dešinėje, santrauka apačioje. Metodas geriau mokytis.",
           language: "Užrašai kairėje, naujų žodžių stulpelis dešinėje ir frazės praktikai apačioje.",
-          blank: "Be linijų. Piešimui arba laisvam rašymui." },
+          blank: "Be linijų. Piešimui arba laisvam rašymui.",
+          engineering: "5 mm langeliai su ryškesne linija kas 1 cm. Grafikams, analizei ir tiesinei algebrai.",
+          isometric: "Taškai 5 mm trikampiais. 3D brėžiniams: kubams, detalėms ir vektoriams erdvėje." },
     s_tlang: "Šablono kalba",
     s_spacing: "Tarpas tarp linijų", h_spacing: "8 mm patogu rašyti su S Pen.", h_spacing_fixed: "Langeliuose ir taškeliuose visada 5 mm.",
     s_paper: "Popieriaus spalva", th: { light: "Balta", sepia: "Sepija", gray: "Pilka", dark: "Tamsi" },

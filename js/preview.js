@@ -57,7 +57,7 @@ function updatePreview() {
   pv.getContext("2d").drawImage(small, 0, 0);
   if (typeof saveSettings === "function") saveSettings();   // recuerda lo que elegiste
 
-  const fixed = ["grid", "dotted", "blank"].includes(state.style);
+  const fixed = ["grid", "dotted", "blank", "engineering", "isometric"].includes(state.style);
   document.getElementById("spacingVal").textContent = o.spacing;
   document.getElementById("spacingStep").style.opacity = fixed ? 0.45 : 1;
   document.getElementById("spacingHint").textContent = fixed ? t.h_spacing_fixed : t.h_spacing;
