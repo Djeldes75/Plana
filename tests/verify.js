@@ -29,7 +29,7 @@ const ok = (name, pass, detail = '') => results.push({ name, pass, detail });
 (async () => {
   const srv = await serve();
   const BASE = `http://127.0.0.1:${srv.address().port}`;
-  const b = await chromium.launch();
+  const b = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
   const p = await b.newPage({ viewport: { width: 1200, height: 1000 }, acceptDownloads: true, locale: 'es-ES' });
   const errs = [];
   p.on('pageerror', e => errs.push(e.message));
@@ -172,7 +172,7 @@ const ok = (name, pass, detail = '') => results.push({ name, pass, detail });
     for (const d of ['band', 'frame', 'block', 'minimal']) for (const th of Object.keys(THEMES)) for (const ori of ['portrait', 'landscape'])
       for (const dev of ['s9', 's10plus', 's12ultra', 'a4']) for (const t of ['Ok', 'Fundamentals of Software Engineering and Systems']) {
         state.coverDesign = d; state.theme = th; state.orient = ori; state.device = dev;
-        document.getElementById('coverTitle').value = t; document.getElementById('coverSub').value = 'Vilnius Tech · Otoño 2026';
+        document.getElementById('coverTitle').value = t; document.getElementById('coverSub').value = 'Universidad · 2026';
         document.getElementById('coverYear').checked = true; document.getElementById('coverYearText').value = '2026–2027';
         document.getElementById('coverName').checked = true; document.getElementById('coverNameText').value = 'Dominique Rodríguez';
         const P = pageSize(); const labs = [];
@@ -185,7 +185,7 @@ const ok = (name, pass, detail = '') => results.push({ name, pass, detail });
         const out = labs.filter(L => L.x0 < 3 || L.x1 > P.wMm - 3 || L.y < 3 || L.y > P.hMm - 3);
         if (out.length) bad.push(`${d}/${th}/${ori}/${dev}: ${out.map(o => o.txt).join(', ')}`);
         // el título no debe chocar con el subtítulo (orden vertical)
-        const titleLines = labs.filter(L => L.size >= 12), sub = labs.find(L => L.txt.startsWith('Vilnius'));
+        const titleLines = labs.filter(L => L.size >= 12), sub = labs.find(L => L.txt.startsWith('Universidad'));
         if (!labs.some(L => L.txt === 'Dominique Rodríguez')) bad.push(`${d}/${dev}: falta el nombre`);
         if (!labs.some(L => L.txt === '2026–2027')) bad.push(`${d}/${dev}: falta el año`);
         if (sub && titleLines.some(tl => Math.abs(tl.y - sub.y) < tl.size * PT * 0.9)) bad.push(`${d}/${ori}/${dev}: título toca subtítulo`);

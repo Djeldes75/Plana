@@ -43,7 +43,13 @@ function updatePreview() {
   // Tamaño de la hoja: en horizontal ocupa el alto de la pantalla; en vertical arriba,
   // grande, y al tocarla se agranda todavía más.
   const stacked = window.matchMedia(STACKED).matches;
-  const maxH = stacked ? window.innerHeight * (bigPreview ? 0.84 : 0.52) : window.innerHeight - 200;
+  let maxH = stacked ? window.innerHeight * (bigPreview ? 0.84 : 0.52) : window.innerHeight - 200;
+  if (!stacked) {
+    // en horizontal la hoja usa el alto que le queda a su columna (sin las pestañas ni el texto de abajo)
+    const area = pv.parentElement, tabs = document.getElementById("pvTabs"), cap = document.getElementById("cap");
+    const extra = (tabs.hidden ? 0 : tabs.offsetHeight + 14) + (cap.offsetHeight || 32) + 14 + 8;   // el texto de abajo siempre aparece
+    if (area.clientHeight > 200) maxH = area.clientHeight - extra;
+  }
   const maxW = Math.max(120, Math.min((pv.parentElement.clientWidth || 600) - 16, maxH * P.wMm / P.hMm));
   const dpr = window.devicePixelRatio || 1;
   const small = render(fn, o, maxW * dpr);

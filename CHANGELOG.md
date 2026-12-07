@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.0.0 - 2026-12-07
+- New look in the style of Samsung's One UI: large title, flat background, rounded cards without borders, switches instead of checkboxes, pill-shaped buttons and a true-black dark theme.
+- Computer and tablet in landscape: each options column now scrolls on its own and the download bar sits at the bottom of the right column, so it never covers an option. The preview sheet fits the height of the screen.
+- Tablet in portrait: jumping to a field no longer leaves it hidden behind the floating download bar.
+- Privacy: the cover subtitle example no longer names a specific university.
+- Tests run on Node 22 (Node 20 no longer receives security updates); Dependabot keeps the GitHub Actions and test tools up to date.
+- Version number in the app now matches the changelog.
+
 ## 2.9.0 - 2026-11-01
 - Language sheet: new option to remove the "Practice sentences" box; the lines and the new-words column then run to the bottom of the page.
 

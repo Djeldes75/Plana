@@ -123,7 +123,7 @@ sel.value = state.device;
 sel.onchange = () => { state.device = sel.value; updatePreview(); };
 
 // Número de versión (abajo del idioma): sirve para saber si ya tienes la última
-const APP_VERSION = "2.7.2";
+const APP_VERSION = "3.0.0";
 document.getElementById("ver").textContent = "v" + APP_VERSION;
 
 // Botón de tema: luna = pasar a oscuro, sol = pasar a claro
@@ -131,7 +131,7 @@ const themeBtn = document.getElementById("themeBtn");
 function paintThemeBtn() {
   const dark = document.documentElement.dataset.theme === "dark";
   themeBtn.textContent = dark ? "☀" : "☾";
-  document.querySelector('meta[name="theme-color"]').content = dark ? "#151a21" : "#3E9A86";
+  document.querySelector('meta[name="theme-color"]').content = dark ? "#000000" : "#f4f4f6";
 }
 themeBtn.onclick = () => {
   const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
