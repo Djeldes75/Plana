@@ -335,6 +335,26 @@ const ok = (name, pass, detail = '') => results.push({ name, pass, detail });
   const df = await p.evaluate(() => { const r = []; for (const l of ['es','en','lt']) { state.lang = l; r.push(dateFmt()); }
     state.lang = 'en'; buildChips(); updatePreview(); return { r, ui: !!document.getElementById('dateFmtChips') }; });
   ok('Formato de fecha oficial y fijo por idioma (ES día/mes/año, EN mes/día/año, LT año-mes-día)', df.r.join() === 'dmy,mdy,ymd' && !df.ui, JSON.stringify(df));
+  // ---------- Enviar a Samsung Notes (menú Compartir) ----------
+  const sh = await p.evaluate(async () => {
+    const r = { hiddenWithout: document.getElementById('sharePdf').hidden };
+    let got = null;
+    navigator.canShare = d => !!(d && d.files);
+    navigator.share = async d => { got = d.files[0]; };
+    setupShare(); r.shown = !document.getElementById('sharePdf').hidden;
+    document.getElementById('pages').value = '3'; updatePreview();
+    await sharePdf();
+    r.type = got && got.type; r.name = got && got.name;
+    r.head = got ? await got.slice(0, 5).text() : '';
+    navigator.share = async () => { throw new DOMException('x', 'AbortError'); };
+    await sharePdf(); r.cancelOk = document.getElementById('msg').textContent === T().shareCancel;
+    delete navigator.canShare; delete navigator.share; setupShare();
+    document.getElementById('pages').value = '60'; updatePreview();
+    return r;
+  });
+  ok('Botón Enviar: escondido si el navegador no puede compartir, visible si puede', sh.hiddenWithout && sh.shown, JSON.stringify(sh));
+  ok('Botón Enviar: comparte un PDF de verdad con el nombre del archivo', sh.type === 'application/pdf' && sh.head === '%PDF-' && /\.pdf$/.test(sh.name), JSON.stringify(sh));
+  ok('Botón Enviar: si cierras el menú, no descarga nada y avisa', sh.cancelOk, JSON.stringify(sh));
   ok('La política de seguridad (CSP) no bloquea nada de la app', !csp.length, csp.slice(0, 3).join(' | '));
   ok('Cero errores en la consola durante todas las pruebas', !errs.length, errs.slice(0, 3).join(' | '));
   await b.close(); srv.close();

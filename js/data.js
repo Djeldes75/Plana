@@ -92,6 +92,7 @@ const UI = {
     b_coverPdf: "Descargar portada (PDF)", b_cover: "Descargar portada (imagen PNG)", capCoverSep: " (portada aparte)",
     s_start: "Empezar a numerar en",
     h_start: "Para continuar un cuaderno: pon el número que sigue (ej. 61) y desmarca portada e índice.",
+    b_share: "Compartir PDF", shared: "Enviado.", shareCancel: "Envío cancelado.",
     making: "Creando el PDF…", done: "Listo: ", declined: "Descarga cancelada.", fail: "No se pudo descargar aquí.",
   },
   en: {
@@ -135,6 +136,7 @@ const UI = {
     b_coverPdf: "Download cover (PDF)", b_cover: "Download cover (PNG image)", capCoverSep: " (separate cover)",
     s_start: "Start numbering at",
     h_start: "To continue a notebook: type the next number (e.g. 61) and untick cover and contents.",
+    b_share: "Share PDF", shared: "Sent.", shareCancel: "Sharing cancelled.",
     making: "Creating the PDF…", done: "Done: ", declined: "Download cancelled.", fail: "Download isn't available here.",
   },
   lt: {
@@ -178,6 +180,7 @@ const UI = {
     b_coverPdf: "Atsisiųsti viršelį (PDF)", b_cover: "Atsisiųsti viršelį (PNG)", capCoverSep: " (viršelis atskirai)",
     s_start: "Pradėti numeruoti nuo",
     h_start: "Norėdami tęsti sąsiuvinį: įrašykite kitą numerį (pvz. 61) ir nuimkite viršelį bei turinį.",
+    b_share: "Bendrinti PDF", shared: "Išsiųsta.", shareCancel: "Siuntimas atšauktas.",
     making: "Kuriamas PDF…", done: "Paruošta: ", declined: "Atsisiuntimas atšauktas.", fail: "Čia atsisiųsti nepavyko.",
   },
 };

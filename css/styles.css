@@ -219,6 +219,14 @@ button.big:active { transform: scale(.97); }
 .secondary { background: var(--tile); color: var(--ink); }
 .secondary:hover { background: var(--line); }
 .btn-full { width: 100%; margin-top: 12px; }
+/* Enviar a Samsung Notes: ocupa toda la fila, con el dibujito de compartir */
+button.share {
+  grid-column: 1 / -1; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: var(--brand-soft); color: var(--brand-dark);
+}
+button.share:hover { background: var(--line); }
+button.share[hidden] { display: none; }
+button.share .ico { width: 20px; height: 20px; flex: none; }
 #msg { font-size: 14px; margin-top: 10px; color: var(--brand-dark); text-align: center; }
 #msg:empty { display: none; }
 
@@ -251,7 +259,11 @@ button.big:active { transform: scale(.97); }
     display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px;
   }
   .dock .step { margin: 0; }
-  .dock .btns { grid-template-columns: auto auto; }
+  .dock .btns { grid-template-columns: auto auto auto; }
+  /* en vertical, Enviar es un botón redondo con solo el dibujito, para que la barra no crezca */
+  .dock button.share { grid-column: auto; width: 48px; padding: 0; }
+  .dock button.share span { display: none; }
+  .dock button.share .ico { width: 22px; height: 22px; flex: none; }
   .dock button.big { padding: 10px 20px; min-height: 48px; }
   .dock #msg { grid-column: 1 / -1; margin: 0; }
 }

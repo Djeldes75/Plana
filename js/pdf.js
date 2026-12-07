@@ -179,8 +179,7 @@ async function buildVectorPdf(wMm, hMm, templates, pages) {
   return new Blob(parts, { type: "application/pdf" });
 }
 
-async function makePdf() {
-  msg(T().making);
+async function buildNotebookPdf() {
   const o = options(), P = pageSize();
   const templates = {}, pages = [];
   let n = 0;
@@ -190,7 +189,34 @@ async function makePdf() {
   // primer número: el que escribió la persona (para continuar un cuaderno) o, si está vacío, el que sigue a portada/índice
   const first = o.startNum || n + 1;
   for (let i = 0; i < o.pages; i++) pages.push({ tpl: "page", number: String(first + i) });
-  await save(fileName("pdf"), await buildVectorPdf(P.wMm, P.hMm, templates, pages));
+  return buildVectorPdf(P.wMm, P.hMm, templates, pages);
+}
+async function makePdf() {
+  msg(T().making);
+  await save(fileName("pdf"), await buildNotebookPdf());
+}
+
+// Enviar a Samsung Notes: abre el menú Compartir de Android con el PDF ya hecho,
+// sin pasar por Descargas. Solo aparece si el navegador sabe compartir archivos.
+function canShareFiles() {
+  try {
+    return !!(navigator.canShare && navigator.share &&
+      navigator.canShare({ files: [new File(["%PDF"], "x.pdf", { type: "application/pdf" })] }));
+  } catch (e) { return false; }
+}
+function setupShare() { document.getElementById("sharePdf").hidden = !canShareFiles(); }
+async function sharePdf() {
+  const t = T(), name = fileName("pdf");
+  msg(t.making);
+  const blob = await buildNotebookPdf();
+  const file = new File([blob], name, { type: "application/pdf" });
+  try {
+    await navigator.share({ files: [file], title: name });
+    msg(t.shared);
+  } catch (e) {
+    if (e && e.name === "AbortError") { msg(t.shareCancel); return; }   // la persona cerró el menú
+    await save(name, blob);                       // si no se pudo compartir (p. ej. cuaderno muy grande), se descarga
+  }
 }
 
 // Portada aparte: en PDF (vectorial, se importa como página en Samsung Notes) o como imagen

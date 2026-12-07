@@ -72,6 +72,7 @@ function applyUI() {
   document.getElementById("subject").placeholder = t.ph_subject;
   document.getElementById("coverSub").placeholder = t.ph_csub;
   document.getElementById("coverNameText").placeholder = t.ph_cname;
+  document.getElementById("sharePdf").setAttribute("aria-label", t.b_share);   // en vertical solo se ve el dibujito
   chips("appLang", [["es", "ES"], ["en", "EN"], ["lt", "LT"]], "ui", true);
   buildChips();
   updatePreview();
@@ -158,6 +159,8 @@ document.getElementById("fname").addEventListener("blur", () => { if (!state.fil
 }));
 document.getElementById("dlPdf").onclick = makePdf;
 document.getElementById("dlPng").onclick = makePng;
+document.getElementById("sharePdf").onclick = sharePdf;
+setupShare();
 document.getElementById("dlCover").onclick = makeCoverPng;
 document.getElementById("dlCoverPdf").onclick = makeCoverPdf;
 window.addEventListener("resize", updatePreview);
